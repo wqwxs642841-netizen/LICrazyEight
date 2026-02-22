@@ -39,28 +39,31 @@ export const CardComponent: React.FC<CardProps> = ({
       <motion.div
         layout
         style={style}
-        className={`relative w-24 h-36 sm:w-32 sm:h-48 rounded-xl border-4 border-yellow-500 bg-yellow-400 shadow-lg flex items-center justify-center overflow-hidden ${className}`}
+        className={`relative w-24 h-36 sm:w-32 sm:h-48 rounded-xl border-4 border-slate-800 bg-slate-950 shadow-lg flex items-center justify-center overflow-hidden ${className}`}
       >
-        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle,_#facc15_20%,_transparent_20%)] bg-[length:20px_20px]" />
-        
-        <div className="absolute top-2 w-full text-center z-20">
-          <span className="text-[12px] sm:text-sm font-black text-yellow-900 drop-shadow-sm bg-white/40 px-2 py-0.5 rounded-full backdrop-blur-[2px]">
-            疯狂 8 点
-          </span>
-        </div>
-
-        <img 
-          src="https://images.unsplash.com/photo-1626544823113-3b12386ad990?auto=format&fit=crop&q=80&w=400" 
-          alt="海绵宝宝"
-          className="w-4/5 h-4/5 object-contain z-10 drop-shadow-md mt-2"
-          referrerPolicy="no-referrer"
+        {/* Pattern: Black background with white dots */}
+        <div 
+          className="absolute inset-0 opacity-20" 
+          style={{ 
+            backgroundImage: 'radial-gradient(circle, white 1.5px, transparent 1.5px)', 
+            backgroundSize: '16px 16px' 
+          }} 
         />
         
-        <div className="absolute bottom-1 w-full text-center z-20">
-          <span className="text-[10px] font-black text-yellow-800 uppercase tracking-widest bg-yellow-200/80 px-2 py-0.5 rounded-full backdrop-blur-sm border border-yellow-300">
-            SPONGEBOB
+        {/* Decorative inner border */}
+        <div className="absolute inset-2 border border-white/10 rounded-lg pointer-events-none" />
+
+        {/* Center Text */}
+        <div className="z-10 flex flex-col items-center">
+          <span className="text-4xl sm:text-5xl font-black text-white tracking-[0.1em] drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]">
+            疯狂
           </span>
+          <div className="mt-3 h-1 w-16 bg-emerald-500 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
         </div>
+
+        {/* Corner accents */}
+        <div className="absolute top-3 left-3 text-[10px] font-bold text-white/30 font-mono">8</div>
+        <div className="absolute bottom-3 right-3 text-[10px] font-bold text-white/30 font-mono rotate-180">8</div>
       </motion.div>
     );
   }
